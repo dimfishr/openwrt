@@ -16,34 +16,6 @@ Signed-off-by: Pavithra R <pavir@codeaurora.org>
 
 --- a/nat46/modules/nat46-core.c
 +++ b/nat46/modules/nat46-core.c
-@@ -129,6 +129,13 @@ static int try_parse_ipv6_prefix(struct
-     *arg_plen++ = 0;
-     if (pref_len) {
-       *pref_len = simple_strtol(arg_plen, NULL, 10);
-+
-+      /*
-+       * ipv6 prefix should be <= 128
-+       */
-+      if (*pref_len > IPV6_BITS_MAX) {
-+        return -1;
-+      }
-     }
-   }
-   err = (1 != in6_pton(arg, -1, (u8 *)pref, '\0', NULL));
-@@ -142,6 +149,13 @@ static int try_parse_ipv4_prefix(u32 *v4
-     *arg_plen++ = 0;
-     if (pref_len) {
-       *pref_len = simple_strtol(arg_plen, NULL, 10);
-+
-+      /*
-+       * ipv4 prefix len should be <= 32
-+       */
-+      if (*pref_len > IPV4_BITS_MAX) {
-+        return -1;
-+      }
-     }
-   }
-   err = (1 != in4_pton(arg, -1, (u8 *)v4addr, '/', NULL));
 @@ -184,11 +198,127 @@ static int try_parse_rule_arg(nat46_xlat
    return err;
  }
@@ -613,7 +585,7 @@ Signed-off-by: Pavithra R <pavir@codeaurora.org>
    int debug;
  
    int npairs;
--  nat46_xlate_rulepair_t pairs[0]; /* npairs */
+-  nat46_xlate_rulepair_t pairs[]; /* npairs */
 +  nat46_xlate_rulepair_t pairs[NUM_RULE_PAIRS_MAX]; /* npairs */
 +  nat46_xlate_rulepair_t sorted_ipv4_local_pairs[NUM_RULE_PAIRS_MAX]; /* npairs */
 +  nat46_xlate_rulepair_t sorted_ipv4_remote_pairs[NUM_RULE_PAIRS_MAX]; /* npairs */

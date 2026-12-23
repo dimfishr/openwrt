@@ -36,24 +36,6 @@
  {
  	if (!nat46_validate_RFC6052_style(nat46, apair->local)) {
  		return -1;
-@@ -999,7 +999,7 @@ static __sum16 csum_ipv6_unmagic(nat46_i
- }
- 
- /* Update UDP with incremental checksum */
--__sum16 csum_ipv6_udp_remagic(struct ipv6hdr *ip6hdr, u32 csum) {
-+static __sum16 csum_ipv6_udp_remagic(struct ipv6hdr *ip6hdr, u32 csum) {
-     uint32_t sum;
-     sum = csum_partial(ip6hdr->saddr.s6_addr16, 2 * sizeof(ip6hdr->saddr), ~csum);
-     sum = ((sum >> 16) & 0xffff) + (sum & 0xffff);
-@@ -1008,7 +1008,7 @@ __sum16 csum_ipv6_udp_remagic(struct ipv
- }
- 
- /* Undo the IPv4 pseudoheader inclusion into the checksum */
--__sum16 csum_ipv4_unmagic(__be32 saddr, __be32 daddr,
-+static __sum16 csum_ipv4_unmagic(__be32 saddr, __be32 daddr,
-                         u32 csum) {
-   u32 s;
-   uint32_t addr_csum;
 @@ -1049,7 +1049,7 @@ static void *add_offset(void *ptr, u16 o
    return (((char *)ptr)+offset);
  }
